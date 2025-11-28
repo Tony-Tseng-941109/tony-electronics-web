@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony's Electronics Classroom | Spark Your Circuit Thinking</title>
+    <style>
+        /* --- Basic Settings --- */
+        :root {
+            --primary-blue: #0f2027;   /* Deep Night Blue */
+            --secondary-blue: #203a43; /* Iron Grey Blue */
+            --accent-gold: #fddb92;    /* Electric Spark Gold */
+            --text-light: #e0e0e0;
+            --text-dark: #333;
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-dark);
+            background-color: #f4f7f6;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        /* --- Navigation Bar --- */
+        header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--accent-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--secondary-blue);
+            font-weight: 800;
+        }
+        header h1 span {
+            color: #d4af37; /* Deep Gold Emphasis */
+        }
+        .header-ig {
+            color: var(--secondary-blue);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        .header-ig:hover {
+            color: #d4af37;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 60%, #4a3b21 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+            opacity: 0.95;
+            color: var(--text-light);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 14px 35px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(253, 219, 146, 0.4);
+            transition: 0.3s;
+            border: none;
+        }
+        .btn:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(253, 219, 146, 0.6);
+        }
+
+        /* --- About Section --- */
+        .about {
+            background: white;
+            padding: 80px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .about-image {
+            flex: 1;
+            text-align: center;
+            min-width: 280px;
+        }
+        .about-image img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        .about-text h3 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .about-text .subtitle {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: #555;
+            text-align: justify;
+        }
+        /* Experience Tags */
+        .tag-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: var(--secondary-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* --- Features & Scope Section General Styling --- */
+        .section-padding {
+            padding: 70px 0;
+            text-align: center;
+        }
+        h2.section-title {
+             color: var(--secondary-blue);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature-item {
+            background: #fff;
+            padding: 35px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .feature-item:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .feature-item h3 {
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* Specific styles for Scope section to override center alignment */
+        .scope .feature-item p {
+            text-align: left;
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonials {
+            background: #fff;
+            padding: 70px 0;
+            text-align: center;
+        }
+        .testimonials h2 {
+             color: var(--secondary-blue);
+        }
+        .quote-box {
+            background: #f4f7f6;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            margin-top: 10px;
+        }
+        .quote-box::before {
+            content: "“";
+            font-size: 4rem;
+            color: var(--accent-gold);
+            opacity: 0.5;
+            position: absolute;
+            top: -15px;
+            left: 20px;
+        }
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+        .author {
+            font-weight: bold;
+            color: var(--secondary-blue);
+        }
+
+        /* --- FAQ Section Styles --- */
+        .faq-section {
+            background: #f9fbfd;
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0 auto;
+            text-align: left;
+        }
+        .faq-item {
+            background: #fff;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--accent-gold);
+        }
+        .faq-question {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .faq-question::before {
+            content: "Q.";
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-right: 10px;
+            line-height: 1;
+        }
+        .faq-answer {
+            color: #555;
+            line-height: 1.7;
+            padding-left: 25px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 50px 0;
+        }
+        footer h3 {
+            color: var(--accent-gold);
+        }
+        .footer-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-link-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+        .footer-link-item:hover {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+        }
+        .copyright {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .about-content { flex-direction: column; text-align: center; }
+            .about-text p { text-align: left; }
+            .tag-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Tony's <span>Electronics</span> Classroom</h1>
+            <a href="https://www.instagram.com/tony_tseng1109/" target="_blank" class="header-ig">
+                <span style="margin-right: 5px;">📸</span> tony_tseng1109
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Don't Let Complex Circuits Stop You</h2>
+            <p>From vocational high school to Taiwan Tech, I understand the gap between theory and practice.<br>Let me use plain language to help you "connect" your circuit thinking.</p>
+            <a href="#about" class="btn">⚡ Meet the Instructor & Course</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="Gemini_Generated_Image_1rxrpk1rxrpk1rxr.png" alt="Tony Tseng">
+                </div>
+                
+                <div class="about-text">
+                    <h3>About the Instructor | Tony Tseng</h3>
+                    <p class="subtitle">A translator bridging practical experience and academic theory</p>
+                    
+                    <div class="tag-container">
+                        <span class="tag">National Taiwan University of Science and Technology (Taiwan Tech), Dept. of Electrical Engineering</span>
+                        <span class="tag">Daan Vocational High School, Dept. of Refrigeration & Air Conditioning</span>
+                        <span class="tag">Admitted via Star Plan</span>
+                    </div>
+                    
+                    <p>Hello! I'm Tony. I come from the <strong>Dept. of Refrigeration & Air Conditioning at Daan Vocational High School</strong> and entered the <strong>Dept. of Electrical Engineering at Taiwan Tech</strong> through the Star Plan.</p>
+                    
+                    <p>This journey from the vocational system to a top university has given me a unique perspective: I don't just understand the theoretical knowledge in textbooks, but also how these theories are actually applied in real life.</p>
+                    
+                    <p>I found that many students often feel that concepts in electronics are abstract and difficult to understand. However, based on my experience tutoring classmates, everyone can understand if you just explain it differently or approach it from a different angle. I hope to share this ability to <strong>"simplify the complex"</strong> with you, so you no longer have to memorize formulas blindly, but truly understand the logic behind circuit operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scope section-padding" style="background: #fff; border-bottom: 1px solid #eee;">
+        <div class="container">
+            <h2 class="section-title">Focused on Core Subjects for Vocational HS (Grades 1-2)</h2>
+            <p style="max-width: 700px; margin: 0 auto 30px auto; color: #555;">I specialize in building the most critical foundations for vocational high school students.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Basic Electricity (基本電學)</h3>
+                    <p>The bedrock of all electrical knowledge. We start from the absolute basics like Ohm's Law and series/parallel circuits, moving through DC network analysis, capacitors and inductors, and finally into AC steady-state analysis. The goal is to build unstoppable circuit intuition.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📟</span>
+                    <h3>Electronics (電子學)</h3>
+                    <p>Step into the world of semiconductors. From Diodes, BJTs to FETs. I will teach you how to analyze amplifier circuits systematically, so you no longer get confused by complex bias circuit diagrams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features section-padding" style="background: #f9fbfd;">
+        <div class="container">
+            <h2 class="section-title">Why Do You Need This Course?</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">💡</span>
+                    <h3>Plain Language Explanation of Abstract Theories</h3>
+                    <p>Ditch the difficult textbook jargon. I will explain the relationship between voltage, current, and impedance using language that everyone understands, just like when I teach my classmates.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🛠️</span>
+                    <h3>Combining Practice and Theory</h3>
+                    <p>Combining my practical background with the theoretical foundation from the electrical engineering department, I will let you know that these formulas are not just numbers, but the operating principles of the real world.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🧠</span>
+                    <h3>Teaching Targeting Pain Points</h3>
+                    <p>I have seen where too many people get stuck, so I know where your blind spots are. I will cut right to the chase and help you have a breakthrough.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>Joint Recommendations from Teachers and Students</h2>
+            <p style="margin-bottom: 40px;">They have all personally experienced my teaching style</p>
+            
+            <div class="feature-grid">
+                <div class="quote-box">
+                    <p class="quote">"Tony has a solid practical background and an excellent theoretical foundation. He can always clearly explain complex circuit analysis in the simplest way."</p>
+                    <p class="author">— Recommended by School Teacher</p>
+                </div>
+                <div class="quote-box">
+                    <p class="quote">"I used to not understand parts of the class, but after asking Tony, I got it immediately! He knows where we are stuck and explains it incredibly well."</p>
+                    <p class="author">— Student who received guidance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p>Clearing up your doubts before we start.</p>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        My junior high school grades weren't good, and my math foundation is weak. I'm worried I won't be able to keep up with vocational high school electronics.
+                    </div>
+                    <div class="faq-answer">
+                        Don't worry at all! Vocational high school professional subjects start teaching right from "zero." You really only need the most basic math skills (addition, subtraction, multiplication, division, and simple square roots) to cope well with both Basic Electricity and Electronics. I will lead you in using intuitive methods; math won't be an obstacle to your learning.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        My school teachers are already teaching these subjects. Why do I need your course? What's the biggest difference?
+                    </div>
+                    <div class="faq-answer">
+                        My teaching approaches the subject from a more systematic perspective, breaking down every key point clearly to reveal the bigger picture. Unlike typical school classes, I also offer after-class problem-solving support. When you get stuck on a specific problem, you won't be left alone; you'll always have someone to turn to for help.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        I heard that "Electronics" is much harder than "Basic Electricity." I didn't do well in Basic Electricity, so what should I do about Electronics?
+                    </div>
+                    <div class="faq-answer">
+                        The focus of Electronics is actually quite different. Basic Electricity teaches the foundational theories of circuit analysis, while Electronics focuses on understanding components like BJTs, MOSFETs, and Op-Amps. However, analyzing these components still requires knowledge from Basic Electricity. In my course, when we encounter circuit analysis problems within Electronics, I will immediately review the necessary core concepts with you. This ensures a much smoother transition and prevents you from getting lost due to shaky foundations.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Ready to "Connect" Your Electronics Brain?</h3>
+            <p>If you have any questions about electronics or want to know more about the teaching content, feel free to contact me!</p>
+            
+            <div class="footer-links">
+                <a href="https://www.instagram.com/tony_tseng1109/" target="_blank" class="footer-link-item">
+                    Follow my Instagram (@tony_tseng1109)
+                </a>
+                <a href="https://line.me/ti/p/~tonytseng66" target="_blank" class="footer-link-item">
+                    Add LINE Friend (ID: tonytseng66)
+                </a>
+            </div>
+            
+            <p class="copyright">&copy; 2025 Tony's Electronics Classroom (Tony Tseng). All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
